@@ -1,0 +1,11 @@
+build/
+.cache/
+compile_commands.json
+
+# AoC asks people not to publish their inputs or puzzle text.
+inputs/
+.session
+
+# Python scratchpad leftovers
+__pycache__/
+*.pyc
