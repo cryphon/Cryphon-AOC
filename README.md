@@ -23,10 +23,6 @@ aoc/
 ```sh
 cmake --preset dev
 ln -s build/dev/compile_commands.json .   # clangd
-export AOC_CONTACT='you@example.com'       # sent in the User-Agent, as AoC asks
-```
-
-Also edit the `github.com/your-handle/aoc` part of the User-Agent in `scripts/fetch.sh`.
 
 ## Daily loop
 
