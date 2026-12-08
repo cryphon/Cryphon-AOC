@@ -52,3 +52,5 @@ Answers go to stdout as `Part N: <answer>`, timings to stderr.
 - `common/aoc.hpp` stays tiny on purpose. A helper only moves there after you've written it
   on three separate days.
 - Inputs are never committed (AoC asks people not to publish them).
+
+Everybody thank claude for generating this setup 👏
