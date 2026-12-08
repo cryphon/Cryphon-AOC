@@ -8,7 +8,6 @@ aoc/
 ├── template/main.cpp     # copied by new_day.sh
 ├── scripts/
 │   ├── new_day.sh        # scaffold a day + fetch input
-│   ├── fetch.sh          # download input (cached)
 │   └── run.sh            # build + run one day
 ├── inputs/               # gitignored: inputs/YYYY/DD.txt
 └── 2025/
@@ -24,7 +23,6 @@ aoc/
 ```sh
 cmake --preset dev
 ln -s build/dev/compile_commands.json .   # clangd
-echo 'YOUR_SESSION_COOKIE' > .session      # browser dev tools -> cookie "session"
 export AOC_CONTACT='you@example.com'       # sent in the User-Agent, as AoC asks
 ```
 
