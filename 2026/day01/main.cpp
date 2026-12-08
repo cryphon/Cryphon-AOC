@@ -10,9 +10,8 @@
 
 namespace {
 
-// Return any formattable type (integer, std::string, ...).
-std::int64_t part1(std::string_view input) {
-    std::unordered_map<int, int> counts;
+std::unordered_map<int, int> get_direct_ints(std::string_view input) {
+    std::unordered_map<int, int> map;
 
     const char* ptr = input.data();
     const char* end = input.data() + input.size();
@@ -30,13 +29,22 @@ std::int64_t part1(std::string_view input) {
         auto [next_ptr, ec] = std::from_chars(ptr, end, id);
 
         if (ec == std::errc{}) {
-            counts[id]++;
+            map[id]++;
             ptr = next_ptr;
         } 
         else {
             ++ptr;
         }
     }
+    return map;
+}
+
+
+// Return any formattable type (integer, std::string, ...).
+std::int64_t part1(std::string_view input) {
+
+    std::unordered_map<int, int> counts = get_direct_ints(input); 
+    (void)input;
 
     std::vector<std::pair<int, int>> top_3(std::min<size_t>(3, counts.size()));
 
@@ -47,12 +55,7 @@ std::int64_t part1(std::string_view input) {
             &std::pair<const int, int>::second,
             &std::pair<int, int>::second
     );
-
-    for (const auto& [id, count] : top_3) {
-        std::cout << "ID " << id << ": " << count << '\n';
-    }
-
-    (void)input;
+ 
     return std::ranges::fold_left(
             top_3,
             1LL,
@@ -63,8 +66,26 @@ std::int64_t part1(std::string_view input) {
 }
 
 std::int64_t part2(std::string_view input) {
+    std::unordered_map<int, int> counts = get_direct_ints(input); 
     (void)input;
-    return 0;
+
+    std::vector<std::pair<int, int>> top_3(std::min<size_t>(3, counts.size()));
+
+    std::ranges::partial_sort_copy(
+            counts,
+            top_3,
+            std::ranges::less{},
+            &std::pair<const int, int>::second,
+            &std::pair<int, int>::second
+    );
+ 
+    return std::ranges::fold_left(
+            top_3,
+            1LL,
+            [](long long acc, const auto& entry) {
+            return acc * entry.first;
+            }
+    );
 }
 
 }  // namespace
