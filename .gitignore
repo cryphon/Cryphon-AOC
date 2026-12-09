@@ -4,7 +4,8 @@ compile_commands.json
 
 # AoC asks people not to publish their inputs or puzzle text.
 inputs/
-.session
+*/day*/example*.txt
+*/day*/example*.expected
 
 # Python scratchpad leftovers
 __pycache__/
