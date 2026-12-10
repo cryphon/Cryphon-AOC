@@ -8,7 +8,6 @@ constexpr std::string_view LOOKUP_STRING = "roygbv";
 
 namespace {
 
-// Return any formattable type (integer, std::string, ...).
 constexpr std::int64_t part1(std::string_view input) {
     uint64_t total = 0;
     const size_t n = static_cast<size_t>(LOOKUP_STRING.size());
@@ -20,6 +19,10 @@ constexpr std::int64_t part1(std::string_view input) {
             continue;
         }
 
+        // Forward distance on a cycle of length n, always in [1,n]:
+        // shifting by -1 before modulo and +1 after maps a difference of 0
+        // (same color) to n instaed of 0. unsigned is safe only because
+        // curr < n (found - curr + n - 1) lies in [0, 2n - 2], so any wrap cancels
         total += ((found - curr + n - 1) % n) + 1;
         curr = found;
     }
